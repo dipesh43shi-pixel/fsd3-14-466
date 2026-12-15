@@ -1,18 +1,25 @@
-///FUNCTION MUST RETUN SINGLE ELEMENT 
-//<></> : fragments can be used to group multiple elements 
-// component - any js function returns html directly 
-// component can be called as html tag 
-// the tag must be closed 
-// component first character must be capital 
+import { useEffect, useState } from "react";
 
-import BookList from "./components/BookList";
-export default function App() {
-  
+const Products = () => {
+  const [products, setProducts] = useState([]);
+  const loadProducts = async () => {
+    try {
+      const res = await fetch("https://dummyjson.com/products");
+      const data = await res.json();
+      setProducts(data);
+      console.log(data);
+    } catch (error) {
+      console.log("Error:", error);
+    }
+  };
+  useEffect(() => {
+    loadProducts();
+  }, []);
+
   return (
     <>
-   <h1> Hello React</h1>
-  <BookList/>
-   </>
+      <h1>Total {products.total} Products found </h1>
+    </>
   );
-}
-App();
+};
+export default Products;
