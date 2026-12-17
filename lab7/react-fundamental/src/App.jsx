@@ -1,25 +1,26 @@
-import { useEffect, useState } from "react";
+//function must return single element 
+// <> </> : fragment is used to group multiple elements
+// compnent - any js function returns html directly
+// component can be called as html tag
+// the tag must closed
+// component first character must be capital
 
-const Products = () => {
-  const [products, setProducts] = useState([]);
-  const loadProducts = async () => {
-    try {
-      const res = await fetch("https://dummyjson.com/products");
-      const data = await res.json();
-      setProducts(data);
-      console.log(data);
-    } catch (error) {
-      console.log("Error:", error);
-    }
-  };
-  useEffect(() => {
-    loadProducts();
-  }, []);
+//import { useState } from "react";
+//import MyButton from "./components/MyButton";
+//import Product from "./components/Product";
+//import Products from "./components/Products";
+//import Carts19 from "./components/Carts19";
+//import Login from "./components/Login";
+import Login19 from "./components/Login19";
+//import Products19 from "./components/Products19";
+//import StateTest from "./components/StateTest";
 
-  return (
-    <>
-      <h1>Total {products.total} Products found </h1>
-    </>
-  );
-};
-export default Products;
+//import BookList from "./components/BookList";
+//import SeriesList from "./components/SeriesList";
+
+
+
+export default function App() {
+  
+  return <Login19/>
+}
